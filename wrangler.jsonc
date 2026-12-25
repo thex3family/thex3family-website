@@ -4,6 +4,11 @@
   "main": "worker/index.mjs",
   "compatibility_date": "2026-12-01",
   "workers_dev": true,
+  "routes": [
+    { "pattern": "the.x3.family", "custom_domain": true },
+    // x3.family has a catch-all redirect; the more specific route wins over it.
+    { "pattern": "the.x3.family/*", "zone_name": "x3.family" }
+  ],
   "assets": {
     "directory": "./out",
     "binding": "ASSETS",
