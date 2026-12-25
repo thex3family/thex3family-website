@@ -1,0 +1,11 @@
+/*
+  Strict-Transport-Security: max-age=63072000
+
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/_img/*
+  Cache-Control: public, max-age=86400
+
+https://:worker.:account.workers.dev/*
+  X-Robots-Tag: noindex

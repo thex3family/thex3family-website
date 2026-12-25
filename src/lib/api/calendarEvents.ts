@@ -9,12 +9,10 @@ export async function fetchCommunityEvents(): Promise<CommunityEventsReturnType>
   const apiKey = process.env.GOOGLE_API_KEY
   const calendarId = process.env.GOOGLE_CALENDAR_ID
 
-  // Vercel previews and local builds that opt in with SKIP_COMMUNITY_EVENTS=true
-  // may build without Google credentials. Every other build still fails below,
+  // Builds that opt in with SKIP_COMMUNITY_EVENTS=true may run without Google
+  // credentials. Every other build still fails below,
   // so a missing key never ships an empty events list silently.
-  const mayBuildWithoutEvents =
-    process.env.VERCEL_ENV === "preview" ||
-    process.env.SKIP_COMMUNITY_EVENTS === "true"
+  const mayBuildWithoutEvents = process.env.SKIP_COMMUNITY_EVENTS === "true"
   if ((!apiKey || !calendarId) && mayBuildWithoutEvents) {
     console.warn(
       "GOOGLE_API_KEY or GOOGLE_CALENDAR_ID is not set; building without community events"

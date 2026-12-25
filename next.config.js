@@ -36,25 +36,18 @@ module.exports = (phase, { defaultConfig }) => {
     i18n,
     images: {
       deviceSizes: [640, 750, 828, 1080, 1200, 1504, 1920],
+      imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
     },
   }
 
   if (phase !== PHASE_DEVELOPMENT_SERVER) {
     nextConfig = {
       ...nextConfig,
-      experimental: {
-        ...experimental,
-        // md.ts reads content paths the tracer cannot resolve, so it traces the
-        // whole project into every function, build cache and git history
-        // included. That pushed /api/fetchJobsData past Vercel's 250 MB limit.
-        // Functions only read markdown, never these.
-        outputFileTracingExcludes: {
-          "*": [
-            ".git/**",
-            ".next/cache/**",
-            "public/**/*.{png,jpg,jpeg,gif,webp,avif,svg,ico,mp4,webm,pdf}",
-          ],
-        },
+      experimental,
+      images: {
+        ...nextConfig.images,
+        loader: "custom",
+        loaderFile: "./src/lib/imageLoader.ts",
       },
     }
   }

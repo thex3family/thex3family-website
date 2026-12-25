@@ -9,11 +9,14 @@ import {
   GITHUB_COMMITS_URL,
 } from "@/lib/constants"
 
+const gitHubToken = process.env.NEXT_PUBLIC_GITHUB_TOKEN_READ_ONLY
+
+// The repo is public, so GitHub answers without a token, at a lower rate limit.
+// A token set here ends up in the site's JavaScript, where anyone can read it.
 export const gitHubAuthHeaders = {
-  headers: new Headers({
-    // About personal access tokens https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/creating-a-personal-access-token#about-personal-access-tokens
-    Authorization: "Token " + process.env.NEXT_PUBLIC_GITHUB_TOKEN_READ_ONLY,
-  }),
+  headers: new Headers(
+    gitHubToken ? { Authorization: "Token " + gitHubToken } : undefined
+  ),
 }
 
 const fetchGitHubCommits = async (filePath: string): Promise<Commit[]> => {
