@@ -1,4 +1,4 @@
-import { useCallback } from "react"
+import { useCallback, useState } from "react"
 import Router, { useRouter } from "next/router"
 import { useTranslation } from "next-i18next"
 import { chakra } from "@chakra-ui/react"
@@ -8,12 +8,10 @@ import { searchPages } from "@/lib/utils/pagefind"
 
 import { getSearchModalStyles } from "./utils"
 
-type ModalProps = Omit<DocSearchModalProps, "initialScrollY">
-
 const DocSearchModalWithChakra = chakra(
-  ({ className, ...props }: ModalProps & { className?: string }) => (
+  ({ className, ...props }: DocSearchModalProps & { className?: string }) => (
     <div className={className}>
-      <DocSearchModal initialScrollY={0} {...props} />
+      <DocSearchModal {...props} />
     </div>
   )
 )
@@ -41,6 +39,8 @@ const navigator: DocSearchModalProps["navigator"] = {
 const SearchModal = ({ onClose }: { onClose: () => void }) => {
   const { locale } = useRouter()
   const { t } = useTranslation("common")
+  // DocSearch scrolls back here when it closes
+  const [initialScrollY] = useState(() => window.scrollY)
 
   // DocSearch only knows how to ask Algolia, so its client is swapped for one
   // that searches our own index. "RetryError" is what makes it show its error
@@ -72,7 +72,9 @@ const SearchModal = ({ onClose }: { onClose: () => void }) => {
       // Required by DocSearch, unused: nothing is sent to Algolia
       appId="local"
       apiKey="local"
-      indexName="thex3family-website"
+      // Names the saved recent searches, so each language keeps its own
+      indexName={`thex3family-website-${locale}`}
+      initialScrollY={initialScrollY}
       sx={getSearchModalStyles()}
       onClose={onClose}
       transformSearchClient={transformSearchClient}

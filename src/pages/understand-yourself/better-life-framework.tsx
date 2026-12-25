@@ -158,7 +158,7 @@ const BetterLifeFrameworkPage = () => {
           <Text mb="10px" fontWeight="600">
             {t("common:better-life-framework-CTA-title")}
           </Text>
-          <ButtonLink to="/understand-yourself/quizzes">
+          <ButtonLink href="/understand-yourself/quizzes">
             {t("common:test-your-understanding-title")}
           </ButtonLink>
         </Flex>
