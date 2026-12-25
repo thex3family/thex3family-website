@@ -31,7 +31,8 @@ export const getStaticProps = (async ({ locale }) => {
 
 const NotFoundPage = () => (
   <Flex flexDir="column" align="center" w="full" mt={16} mb={0} mx="auto">
-    <Box as={MainArticle} data-pagefind-ignore="all" py={4} px={8} w="full">
+    {/* Not a page anyone should find through search */}
+    <Box as={MainArticle} data-pagefind-body={undefined} py={4} px={8} w="full">
       <Heading as="h1" size="2xl" my={8}>
         <Translation id="we-couldnt-find-that-page" />
       </Heading>
