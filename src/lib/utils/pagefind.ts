@@ -36,16 +36,13 @@ const loadPagefind = async (locale: string): Promise<Pagefind> => {
 const escapeHtml = (text: string): string =>
   text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
 
-// Pagefind marks matches with <mark> but leaves the page's own "<" as it is
-const escapeExcerpt = (excerpt: string): string =>
-  escapeHtml(excerpt).replace(/&lt;(\/?mark)&gt;/g, "<$1>")
-
 // "/zh/about.html#why" -> "/zh/about#why"
 const toPageUrl = (url: string): string =>
   url.replace(/(?:\/index)?\.html(?=#|$)/, "") || "/"
 
 const toHits = (page: PagefindPage): DocSearchHit[] => {
-  // DocSearch shows lvl0 as text and lvl1 as HTML
+  // DocSearch shows lvl0 as text, and lvl1 and the excerpt as HTML. Pagefind has
+  // already escaped the excerpt, but not the headings.
   const title = page.meta.title ?? ""
   const matches = page.sub_results.length
     ? page.sub_results
@@ -55,17 +52,16 @@ const toHits = (page: PagefindPage): DocSearchHit[] => {
     .slice(0, MAX_HITS_PER_PAGE)
     .map(({ url, title: heading, excerpt }) => {
       const pageUrl = toPageUrl(url)
-      const safeExcerpt = escapeExcerpt(excerpt)
       const hierarchy = { lvl0: title, lvl1: escapeHtml(heading || title) }
       return {
         objectID: pageUrl,
         url: pageUrl,
         type: "lvl1",
-        content: safeExcerpt,
+        content: excerpt,
         hierarchy,
         _highlightResult: { hierarchy: { lvl0: { value: title } } },
         _snippetResult: {
-          content: { value: safeExcerpt },
+          content: { value: excerpt },
           hierarchy: { lvl1: { value: hierarchy.lvl1 } },
         },
       } as unknown as DocSearchHit
