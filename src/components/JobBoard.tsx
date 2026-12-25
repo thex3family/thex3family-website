@@ -20,8 +20,6 @@ import Text from "@/components/OldText"
 import Translation from "@/components/Translation"
 
 import { trackCustomEvent } from "@/lib/utils/matomo"
-// Import the getJobsData function
-import { getJobsData } from "@/lib/utils/md"
 
 import { useRtlFlip } from "@/hooks/useRtlFlip"
 
@@ -61,9 +59,8 @@ const JobBoard: React.FC<IProps> = ({ locale }) => {
   useEffect(() => {
     async function fetchJobs() {
       try {
-        const response = await fetch(`/api/fetchJobsData?locale=${locale}`);
+        const response = await fetch(`/data/jobs/${locale}.json`);
         const jobsData = await response.json();
-        console.log("jobsData", jobsData);
         setJobs(jobsData);
       } catch (error) {
         console.error("Failed to fetch jobs:", error);
