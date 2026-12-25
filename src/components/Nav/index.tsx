@@ -4,7 +4,7 @@ import { MdBrightness2, MdWbSunny } from "react-icons/md"
 import { Box, Flex } from "@chakra-ui/react"
 
 import LanguagePicker from "@/components/LanguagePicker"
-import SearchBar from "@/components/SearchBar"
+import Search from "@/components/Search"
 
 import { IconButton } from "../Buttons"
 import { HomeIcon } from "../icons"
@@ -70,7 +70,7 @@ const Nav = ({ path }: IProps) => {
           >
             <DesktopMenu hideBelow="lg" linkSections={linkSections} />
             <Flex alignItems="center" gap={{ base: 2, lg: 1 }}>
-              <SearchBar t={t} variant="search" />
+              <Search />
               <IconButton
                 hideBelow="lg"
                 transition="transform 0.5s, color 0.2s"

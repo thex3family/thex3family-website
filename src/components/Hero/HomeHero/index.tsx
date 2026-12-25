@@ -6,7 +6,6 @@ import type { CommonHeroProps } from "@/lib/types"
 import { ButtonLink } from "@/components/Buttons"
 import { Image } from "@/components/Image"
 import Morpher from "@/components/Morpher"
-import SearchBar from "@/components/SearchBar"
 
 
 export type HomeHeroProps = Pick<CommonHeroProps, "heroImg">
@@ -41,7 +40,9 @@ const HomeHero = ({ heroImg }: HomeHeroProps) => {
               {t("page-index:page-index-title")}
             </Heading>
             <Text size="xl">{t("common:site-description")}</Text>
-            <SearchBar t={t} variant="button"/>
+            <ButtonLink href="/live-your-best-life/about-us">
+              {t("common:get-started")}
+            </ButtonLink>
           </VStack>
         </Stack>
       </VStack>
