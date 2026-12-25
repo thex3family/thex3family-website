@@ -79,11 +79,11 @@ git push
 The site runs on Cloudflare Workers as plain files. Requests for files are free and unlimited, so crawler traffic can't take the site down.
 
 - `yarn build` prerenders every page, then `src/scripts/buildStaticSite.mjs` lays the result out in `out/`: pages, the JSON that in-site navigation loads, and every image size `next/image` can ask for.
-- **Nothing runs on a server.** API routes, `getServerSideProps`, `revalidate` and middleware won't work. The build fails if a page needs a server. Data has to be ready at build time, like the job board's (`src/scripts/generateJobsData.mjs`).
+- **Nothing runs on a server.** API routes, `getServerSideProps`, `revalidate`, `fallback` pages and middleware won't work, and the build fails if it finds one. Redirects and headers in `next.config.js` are ignored; use the files below. Data has to be ready at build time, like the job board's (`src/scripts/generateJobsData.mjs`).
 - `worker/index.mjs` is the only code that runs. It handles `/` and sends a first-time visitor to their browser's language.
 - Headers and redirects live in `public/_headers` and `public/_redirects`.
 
-To deploy, check out an up-to-date `dev`, put the values from `.env.example` in `.env.production.local` (never commit it), then:
+To deploy, use Node 20.12 or newer and sign in once with `npx wrangler login`. Check out an up-to-date `dev`, put the values from `.env.example` in `.env.production.local` (never commit it), then:
 
 ```sh
 yarn build

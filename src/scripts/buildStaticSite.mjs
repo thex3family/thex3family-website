@@ -1,11 +1,13 @@
 // Turns the output of `next build` into a folder of plain files (`out/`) that
 // Cloudflare serves as static assets. `output: "export"` can't do this because
 // it doesn't support the built-in locale routing this site uses.
-import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync } from "fs"
+import { cpSync, mkdirSync, readdirSync, readFileSync, rmSync } from "fs"
 import { createRequire } from "module"
 import { dirname, extname, join, relative } from "path"
 
 import sharp from "sharp"
+
+import { findServerRoutes } from "./findServerRoutes.mjs"
 
 const require = createRequire(import.meta.url)
 const { PHASE_PRODUCTION_BUILD } = require("next/constants")
@@ -30,6 +32,15 @@ const copy = (from, to) => {
   cpSync(from, to)
 }
 
+const serverRoutes = findServerRoutes(".next", LOCALES)
+if (serverRoutes.length) {
+  throw new Error(
+    `These need a server and can't be hosted as files: ${serverRoutes.join(
+      ", "
+    )}`
+  )
+}
+
 rmSync(OUT, { recursive: true, force: true })
 cpSync("public", OUT, { recursive: true })
 cpSync(".next/static", join(OUT, "_next/static"), { recursive: true })
@@ -49,34 +60,19 @@ for (const file of listFiles(PAGES)) {
       route === DEFAULT_LOCALE
         ? "index"
         : route.startsWith(`${DEFAULT_LOCALE}/`)
-          ? route.slice(DEFAULT_LOCALE.length + 1)
-          : route
+        ? route.slice(DEFAULT_LOCALE.length + 1)
+        : route
     copy(join(PAGES, file), join(OUT, `${publicRoute}.html`))
     pageCount++
   }
 }
 
-// A route the build left for a server to render would silently 404 here.
-const manifest = JSON.parse(readFileSync(join(PAGES, "../pages-manifest.json"), "utf8"))
-const serverRoutes = Object.entries(manifest)
-  .filter(([route, file]) => file.endsWith(".js") && !/^\/(_app|_document|_error)$/.test(route))
-  .map(([route]) => route)
-const prerendered = JSON.parse(readFileSync(".next/prerender-manifest.json", "utf8"))
-const unserved = serverRoutes.filter(
-  (route) =>
-    prerendered.dynamicRoutes[route]?.fallback !== false &&
-    !LOCALES.every((locale) =>
-      existsSync(join(PAGES, locale, route === "/" ? "../" + locale + ".html" : `${route}.html`))
-    )
-)
-if (unserved.length) {
-  throw new Error(`These routes need a server and can't be hosted as files: ${unserved.join(", ")}`)
-}
-
 // Images: every width next/image can ask for, at the paths imageLoader.ts returns.
 const { deviceSizes, imageSizes } = nextConfig.images
 const widths = [...imageSizes, ...deviceSizes]
-const images = listFiles(OUT).filter((file) => /\.(png|jpe?g|webp|avif)$/i.test(file))
+const images = listFiles(OUT).filter((file) =>
+  /\.(png|jpe?g|webp|avif)$/i.test(file)
+)
 let imageCount = 0
 for (const image of images) {
   const input = readFileSync(join(OUT, image))
@@ -94,4 +90,6 @@ for (const image of images) {
   )
 }
 
-console.log(`${OUT}/: ${pageCount} pages, ${imageCount} resized images from ${images.length} originals`)
+console.log(
+  `${OUT}/: ${pageCount} pages, ${imageCount} resized images from ${images.length} originals`
+)

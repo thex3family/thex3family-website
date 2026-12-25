@@ -7,7 +7,9 @@ const DEFAULT_LOCALE = "en"
 const LOCALES = languages.map(({ code }) => code)
 
 const fromCookie = (header) =>
-  LOCALES.find((code) => code === /(?:^|;\s*)NEXT_LOCALE=([^;]+)/.exec(header ?? "")?.[1])
+  LOCALES.find(
+    (code) => code === /(?:^|;\s*)NEXT_LOCALE=([^;]+)/.exec(header ?? "")?.[1]
+  )
 
 const fromAcceptLanguage = (header) =>
   (header ?? "")
@@ -30,7 +32,8 @@ export const pickLocale = (headers) =>
 export default {
   async fetch(request, env) {
     const url = new URL(request.url)
-    const locale = url.pathname === "/" ? pickLocale(request.headers) : DEFAULT_LOCALE
+    const locale =
+      url.pathname === "/" ? pickLocale(request.headers) : DEFAULT_LOCALE
     if (locale === DEFAULT_LOCALE) return env.ASSETS.fetch(request)
 
     return new Response(null, {

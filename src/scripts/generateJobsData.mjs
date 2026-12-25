@@ -1,6 +1,12 @@
 // Writes the job board's data to public/data/jobs/<locale>.json.
 // Runs before `next dev` and `next build`; JobBoard.tsx fetches the result.
-import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "fs"
+import {
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  writeFileSync,
+} from "fs"
 import { createRequire } from "module"
 import { join } from "path"
 
@@ -23,7 +29,9 @@ const getJobs = (locale) => {
   return readdirSync(jobsDir, { withFileTypes: true })
     .filter((entry) => entry.isDirectory())
     .map(({ name }) => {
-      const { data } = matter(readFileSync(join(jobsDir, name, "index.md"), "utf8"))
+      const { data } = matter(
+        readFileSync(join(jobsDir, name, "index.md"), "utf8")
+      )
       return {
         to: `/${locale}/${JOBS_PATH}/${name}`,
         title: data.title,
