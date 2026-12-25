@@ -61,8 +61,7 @@ git push
 - After your changes are committed to your GitHub fork, submit a pull request (PR) to the `dev` branch of the `thex3family/thex3family-website` repo
 - In your PR description, reference the issue it resolves (see [linking a pull request to an issue using a keyword](https://docs.github.com/en/free-pro-team@latest/github/managing-your-work-on-github/linking-a-pull-request-to-an-issue#linking-a-pull-request-to-an-issue-using-a-keyword))
   - ex. `Updates out of date content [Fixes #1234]`
-- Vercel (our hosting service for build previews) deploys all PRs to a publicly accessible preview URL.
-- _Confirm your GC preview deploy looks & functions as expected_
+- Run `yarn build`, then `yarn preview:cloudflare`, and confirm your change looks and works as expected
 - Why not say hi and draw attention to your PR in [our community](https://our.x3.family/)?
 
 ### 7. Wait for review
@@ -72,8 +71,26 @@ git push
 
 ### 8. Release
 
-- `master` is continually synced to Vercel and will automatically deploy new commits to the.x3.family
+- A maintainer deploys `dev` to the.x3.family (see [Hosting](#hosting)). Merging does not deploy by itself.
 - You can [view the history of releases](https://github.com/thex3family/thex3family-website/releases), which include PR highlights
+
+## Hosting
+
+The site runs on Cloudflare Workers as plain files. Requests for files are free and unlimited, so crawler traffic can't take the site down.
+
+- `yarn build` prerenders every page, then `src/scripts/buildStaticSite.mjs` lays the result out in `out/`: pages, the JSON that in-site navigation loads, and every image size `next/image` can ask for.
+- **Nothing runs on a server.** API routes, `getServerSideProps`, `revalidate` and middleware won't work. The build fails if a page needs a server. Data has to be ready at build time, like the job board's (`src/scripts/generateJobsData.mjs`).
+- `worker/index.mjs` is the only code that runs. It handles `/` and sends a first-time visitor to their browser's language.
+- Headers and redirects live in `public/_headers` and `public/_redirects`.
+
+To deploy, check out an up-to-date `dev`, put the values from `.env.example` in `.env.production.local` (never commit it), then:
+
+```sh
+yarn build
+yarn deploy
+```
+
+Community events on the home page are fetched during the build, so they are as fresh as the last deploy. To undo a deploy, run `npx wrangler rollback`.
 
 ## Languages And Translations
 
@@ -90,7 +107,7 @@ The site is available in English (`en`, the default), Simplified Chinese (`zh`),
 
 1. **Draft.** A person or an AI writes the translation in a branch: the JSON strings, a page under `public/content/translations/<locale>/`, or both. Reuse the terms the locale already uses in `src/intl/<locale>/common.json` (the nav and the page should say the same thing).
 2. **Check.** Run `yarn translations:check`. It fails on a missing or extra key, a changed `{{placeholder}}` or HTML tag, a page with no English original, frontmatter keys that differ from English, or a wrong `lang`. The **Translations** workflow runs it on every pull request that touches translations.
-3. **Native review.** Before merging, someone fluent in the language reads the page on the pull request's Vercel preview (`/<locale>/...`) for meaning, tone and consistent terms. AI drafts always get this step. Note in the pull request who reviewed it.
+3. **Native review.** Before merging, someone fluent in the language reads the page in a local preview of the pull request (`yarn build`, then `yarn preview:cloudflare`, at `/<locale>/...`) for meaning, tone and consistent terms. AI drafts always get this step. Note in the pull request who reviewed it.
 4. **Merge.** Once checked and reviewed, it goes out with the next deploy of `dev`.
 
 Readers who spot wording that is wrong or unnatural can file a **Translation Problem** issue, which asks for the page, the current wording and a suggestion.
