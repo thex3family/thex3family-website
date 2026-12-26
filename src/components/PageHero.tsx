@@ -10,16 +10,16 @@ import {
 import { Image, type ImageProps } from "@/components/Image"
 import Text from "@/components/OldText"
 
-import { type MatomoEventOptions, trackCustomEvent } from "@/lib/utils/matomo"
+import { type AnalyticsEvent, trackCustomEvent } from "@/lib/utils/analytics"
 
 type ButtonLinkType = Omit<ButtonLinkProps, "content"> & {
   content: ReactNode
-  matomo: MatomoEventOptions
+  trackingEvent: AnalyticsEvent
 }
 
 type ButtonType = Omit<ButtonProps, "content"> & {
   content: ReactNode
-  matomo: MatomoEventOptions
+  trackingEvent: AnalyticsEvent
 }
 
 export type ContentType = {
@@ -107,9 +107,9 @@ const PageHero = ({
                       to={button.to}
                       onClick={() =>
                         trackCustomEvent({
-                          eventCategory: button.matomo.eventCategory,
-                          eventAction: button.matomo.eventAction,
-                          eventName: button.matomo.eventName,
+                          eventCategory: button.trackingEvent.eventCategory,
+                          eventAction: button.trackingEvent.eventAction,
+                          eventName: button.trackingEvent.eventName,
                         })
                       }
                     >
@@ -127,9 +127,9 @@ const PageHero = ({
                       toId={button.toId}
                       onClick={() =>
                         trackCustomEvent({
-                          eventCategory: button.matomo.eventCategory,
-                          eventAction: button.matomo.eventAction,
-                          eventName: button.matomo.eventName,
+                          eventCategory: button.trackingEvent.eventCategory,
+                          eventAction: button.trackingEvent.eventAction,
+                          eventName: button.trackingEvent.eventName,
                         })
                       }
                     >

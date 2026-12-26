@@ -6,7 +6,7 @@ import { Flex, type FlexProps, Heading } from "@chakra-ui/react"
 import { Button } from "@/components/Buttons"
 import { FeedbackThumbsUpIcon } from "@/components/icons"
 
-import { trackCustomEvent } from "@/lib/utils/matomo"
+import { trackCustomEvent, trackEvent } from "@/lib/utils/analytics"
 
 import Translation from "./Translation"
 
@@ -38,11 +38,7 @@ const FeedbackCard = ({ prompt, isArticle, ...props }: FeedbackCardProps) => {
   }
 
   const handleSubmit = (choice: boolean): void => {
-    trackCustomEvent({
-      eventCategory: `Page is helpful feedback`,
-      eventAction: `Clicked`,
-      eventName: String(choice),
-    })
+    trackEvent("page rated", { helpful: choice })
     setFeedbackSubmitted(true)
   }
 

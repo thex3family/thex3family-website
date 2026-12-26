@@ -12,7 +12,7 @@ import {
   VisuallyHidden,
 } from "@chakra-ui/react"
 
-import { trackCustomEvent } from "@/lib/utils/matomo"
+import { trackCustomEvent } from "@/lib/utils/analytics"
 import { localizePath } from "@/lib/utils/url"
 
 import { rememberLocale, useLanguagePicker } from "./useLanguagePicker"

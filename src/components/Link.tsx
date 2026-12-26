@@ -12,7 +12,7 @@ import {
   VisuallyHidden,
 } from "@chakra-ui/react"
 
-import { type MatomoEventOptions, trackCustomEvent } from "@/lib/utils/matomo"
+import { type AnalyticsEvent, trackCustomEvent } from "@/lib/utils/analytics"
 import { getRelativePath } from "@/lib/utils/relativePath"
 import * as url from "@/lib/utils/url"
 
@@ -27,7 +27,7 @@ type BaseProps = {
   hideArrow?: boolean
   isPartiallyActive?: boolean
   activeStyle?: StyleProps
-  customEventOptions?: MatomoEventOptions
+  customEventOptions?: AnalyticsEvent
 }
 
 export type LinkProps = BaseProps & Omit<NextLinkProps, "href">

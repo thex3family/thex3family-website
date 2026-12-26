@@ -30,7 +30,7 @@ import InlineLink, { LinkProps } from "@/components/Link"
 import Text from "@/components/OldText"
 import Tooltip from "@/components/Tooltip"
 
-import { trackCustomEvent } from "@/lib/utils/matomo"
+import { trackCustomEvent } from "@/lib/utils/analytics"
 
 import { FrameworkData } from "@/data/framework/framework-data"
 

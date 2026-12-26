@@ -41,7 +41,7 @@ export const useStatsBoxGrid = (): StatsBoxMetric[] => {
         setState={(range: string) =>
           setSelectedRanges((prev) => ({ ...prev, [key]: range }))
         }
-        matomo={{ eventCategory: "Stats", eventAction: "click", eventName }}
+        trackingEvent={{ eventCategory: "Stats", eventAction: "click", eventName }}
       />
     ),
     state: PUBLISHED_FIGURES[key],

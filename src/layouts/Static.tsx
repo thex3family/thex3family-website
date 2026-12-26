@@ -4,6 +4,7 @@ import { Box, chakra, Flex, type HeadingProps, Icon } from "@chakra-ui/react"
 import type { ChildOnlyProp, Lang } from "@/lib/types"
 import type { MdPageContent, StaticFrontmatter } from "@/lib/interfaces"
 
+import AnalyticsOptOut from "@/components/AnalyticsOptOut"
 import Breadcrumbs from "@/components/Breadcrumbs"
 import Callout from "@/components/Callout"
 import Contributors from "@/components/Contributors"
@@ -12,7 +13,6 @@ import GlossaryDefinition from "@/components/Glossary/GlossaryDefinition"
 import Link from "@/components/Link"
 import Logo from "@/components/Logo"
 import MainArticle from "@/components/MainArticle"
-import MatomoOptOut from "@/components/MatomoOptOut"
 import {
   Heading1 as MdHeading1,
   Heading2 as MdHeading2,
@@ -61,7 +61,7 @@ export const staticComponents = {
   Icon,
   Link,
   Logo,
-  MatomoOptOut,
+  AnalyticsOptOut,
   MeetupList,
   SocialListItem,
   UpcomingEventsList,

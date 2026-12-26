@@ -1,26 +1,26 @@
 import { Button } from "@chakra-ui/react"
 
-import { MatomoEventOptions, trackCustomEvent } from "@/lib/utils/matomo"
+import { AnalyticsEvent, trackCustomEvent } from "@/lib/utils/analytics"
 
 import { RANGES } from "@/lib/constants"
 
 interface IRangeSelectorProps {
   state: string
   setState: (state: string) => void
-  matomo: MatomoEventOptions
+  trackingEvent: AnalyticsEvent
 }
 
 export const RangeSelector: React.FC<IRangeSelectorProps> = ({
   state,
   setState,
-  matomo,
+  trackingEvent,
 }) => (
   <div>
     {/* {RANGES.map((range, idx) => (
       <Button
         onClick={() => {
           setState(RANGES[idx])
-          trackCustomEvent(matomo)
+          trackCustomEvent(trackingEvent)
         }}
         key={idx}
         color={""}

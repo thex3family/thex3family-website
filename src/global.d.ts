@@ -4,8 +4,6 @@ export {}
 
 declare global {
   interface Window {
-    // Used by matomo
-    _paq: any
     dev: boolean
   }
 

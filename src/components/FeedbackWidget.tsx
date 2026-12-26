@@ -15,7 +15,7 @@ import {
 import { FeedbackGlyphIcon } from "@/components/icons"
 import Text from "@/components/OldText"
 
-import { trackCustomEvent } from "@/lib/utils/matomo"
+import { trackCustomEvent, trackEvent } from "@/lib/utils/analytics"
 
 import { DEFAULT_LOCALE } from "@/lib/constants"
 
@@ -109,11 +109,7 @@ const FeedbackWidget = () => {
     })
   }
   const handleSubmit = (choice: boolean): void => {
-    trackCustomEvent({
-      eventCategory: `Page is helpful feedback`,
-      eventAction: `Clicked`,
-      eventName: String(choice),
-    })
+    trackEvent("page rated", { helpful: choice })
     setFeedbackSubmitted(true)
   }
   const handleSurveyOpen = (): void => {

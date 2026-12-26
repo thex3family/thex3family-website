@@ -16,7 +16,7 @@ import {
 import ProgramsFilterFeature from "@/components/Programs/ProgramsFilterSidebar/ProgramsFilterFeature"
 import ProgramsFilterPersonas from "@/components/Programs/ProgramsFilterSidebar/ProgramsFilterProfile"
 
-import { trackCustomEvent } from "@/lib/utils/matomo"
+import { trackCustomEvent } from "@/lib/utils/analytics"
 
 import { FiltersType } from "@/pages/understand-yourself/better-life-framework"
 

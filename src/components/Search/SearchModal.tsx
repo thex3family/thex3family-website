@@ -4,6 +4,7 @@ import { useTranslation } from "next-i18next"
 import { chakra } from "@chakra-ui/react"
 import { DocSearchModal, type DocSearchModalProps } from "@docsearch/react"
 
+import { trackEvent } from "@/lib/utils/analytics"
 import { searchPages } from "@/lib/utils/pagefind"
 
 import { getSearchModalStyles } from "./utils"
@@ -17,7 +18,11 @@ const DocSearchModalWithChakra = chakra(
 )
 
 // Results already carry their language in the URL, so the router must not add one
-const openPage = (url: string) => Router.push(url, undefined, { locale: false })
+const openPage = (url: string) => {
+  // What was typed is left out: people search for personal things
+  trackEvent("search result opened", { page: url })
+  Router.push(url, undefined, { locale: false })
+}
 
 const Hit: DocSearchModalProps["hitComponent"] = ({ hit, children }) => (
   <a

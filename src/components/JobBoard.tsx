@@ -19,7 +19,7 @@ import InlineLink, { BaseLink } from "@/components/Link"
 import Text from "@/components/OldText"
 import Translation from "@/components/Translation"
 
-import { trackCustomEvent } from "@/lib/utils/matomo"
+import { trackCustomEvent } from "@/lib/utils/analytics"
 
 import { useRtlFlip } from "@/hooks/useRtlFlip"
 

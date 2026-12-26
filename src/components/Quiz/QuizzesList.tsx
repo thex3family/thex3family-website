@@ -3,7 +3,7 @@ import { Heading, OrderedList, Stack, Text } from "@chakra-ui/react"
 
 import type { QuizzesSection, UserStats } from "@/lib/types"
 
-import { trackCustomEvent } from "@/lib/utils/matomo"
+import { trackCustomEvent } from "@/lib/utils/analytics"
 
 import allQuizzesData from "@/data/quizzes"
 

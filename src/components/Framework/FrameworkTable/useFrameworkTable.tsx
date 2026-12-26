@@ -6,7 +6,7 @@ import {
   BulletPointIcon
 } from "@/components/icons"
 
-import { trackCustomEvent } from "@/lib/utils/matomo"
+import { trackCustomEvent } from "@/lib/utils/analytics"
 
 import FrameworkDropdownItems from "./FrameworkDropdownItems"
 
@@ -102,7 +102,7 @@ export const useFrameworkTable = ({
    * @param stateUpdateMethod method for updating state for dropdown
    * @param className className of column
    *
-   * This method gets the elements with the className, adds a fade class to fade icons out, after 0.5s it will then update state for the dropdown with the selectedOption, and then remove the fade class to fade the icons back in. Then it will send a matomo event for updating the dropdown.
+   * This method gets the elements with the className, adds a fade class to fade icons out, after 0.5s it will then update state for the dropdown with the selectedOption, and then remove the fade class to fade the icons back in. Then it will send a trackingEvent event for updating the dropdown.
    */
   const updateDropdown = (
     selectedOption: DropdownOption,

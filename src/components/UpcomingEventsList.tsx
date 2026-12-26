@@ -4,7 +4,7 @@ import { Box } from "@chakra-ui/react"
 
 import Translation from "@/components/Translation"
 
-import { trackCustomEvent } from "@/lib/utils/matomo"
+import { trackCustomEvent } from "@/lib/utils/analytics"
 
 import events from "../data/community-events.json"
 

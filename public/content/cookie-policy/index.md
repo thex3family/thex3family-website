@@ -13,14 +13,13 @@ Our Websites may use cookies to distinguish you from other users of our Websites
 - **Functionality cookies.** These cookies are used to recognise you when you return to our websites. They may enable us to personalise our content for you, greet you by name, or remember your preferences (for example, your choice of language or region).
 - **Targeting cookies.** These cookies record your visit to our websites, the pages you have visited and the links you have followed.
 
-<MatomoOptOut />
+<AnalyticsOptOut />
 
-You can find more information about the individual cookies we may use and the purposes for which we may use them in the table below:
+You can find more information about the individual cookies and similar technologies we may use and the purposes for which we may use them in the table below:
 
-| Cookie | Name     | Purpose                                                                                                                                                                 |
-| ------ | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Matomo | \_pk_id  | Used to distinguish users. Enables us to identify which pages are popular, estimate our audience size and usage pattern, and better understand how the website is used. |
-| Matomo | \_pk_ses | Used to store temporary session data. This a short-lived cookie, only lasting for a few minutes.                                                                        |
+| Service | Name | Purpose |
+| ------- | ---- | ------- |
+| PostHog | ph\_\<project key\>\_posthog | Kept in your browser's local storage rather than as a cookie. Used to tell anonymous visitors apart. Enables us to identify which pages are popular, estimate our audience size and usage pattern, and better understand how the website is used. |
 
 You can block cookies by activating the setting on your browser that allows you to refuse the setting of all or some cookies. However, if you use your browser settings to block all cookies (including essential cookies), you may not be able to access all or parts of our sites.
 

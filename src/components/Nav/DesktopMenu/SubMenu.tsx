@@ -12,7 +12,7 @@ import {
   Viewport,
 } from "@radix-ui/react-navigation-menu"
 
-import { trackCustomEvent } from "@/lib/utils/matomo"
+import { trackCustomEvent } from "@/lib/utils/analytics"
 import { isHrefActive, localizePath } from "@/lib/utils/url"
 
 import type { Level, NavItem } from "../types"

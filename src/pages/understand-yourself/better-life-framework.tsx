@@ -39,9 +39,9 @@ import OldHeading from "@/components/OldHeading"
 import PageMetadata from "@/components/PageMetadata"
 import YouTube from "@/components/YouTube"
 
+import { trackCustomEvent } from "@/lib/utils/analytics"
 import { existsNamespace } from "@/lib/utils/existsNamespace"
 import { getLastDeployDate } from "@/lib/utils/getLastDeployDate"
-import { trackCustomEvent } from "@/lib/utils/matomo"
 import { getLocaleTimestamp } from "@/lib/utils/time"
 import { getRequiredNamespacesForPage } from "@/lib/utils/translations"
 

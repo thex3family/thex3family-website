@@ -4,7 +4,7 @@ import {
   forwardRef,
 } from "@chakra-ui/react"
 
-import { type MatomoEventOptions, trackCustomEvent } from "@/lib/utils/matomo"
+import { type AnalyticsEvent, trackCustomEvent } from "@/lib/utils/analytics"
 import { scrollIntoView } from "@/lib/utils/scrollIntoView"
 
 export const checkIsSecondary = ({
@@ -35,7 +35,7 @@ export type ButtonProps = ChakraButtonProps & {
    * `NOTE`: Does not apply to the `Solid` or `Link` variants
    */
   isSecondary?: boolean
-  customEventOptions?: MatomoEventOptions
+  customEventOptions?: AnalyticsEvent
 }
 
 const Button = forwardRef<ButtonProps, "button">(

@@ -1,7 +1,7 @@
 import { useTranslation } from "next-i18next"
 import { useColorMode } from "@chakra-ui/react"
 
-import { trackCustomEvent } from "@/lib/utils/matomo"
+import { trackCustomEvent } from "@/lib/utils/analytics"
 
 import type { NavSections, SubNavLink } from "./types"
 

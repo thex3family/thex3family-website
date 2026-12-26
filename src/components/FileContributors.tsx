@@ -22,7 +22,7 @@ import Modal from "@/components/Modal"
 import Text from "@/components/OldText"
 import Translation from "@/components/Translation"
 
-import { trackCustomEvent } from "@/lib/utils/matomo"
+import { trackCustomEvent } from "@/lib/utils/analytics"
 import { getLocaleTimestamp } from "@/lib/utils/time"
 
 // TODO: skeletons are not part of the DS, so these should be replaced once we

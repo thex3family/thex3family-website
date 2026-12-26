@@ -16,7 +16,7 @@ import {
 import FrameworkFilterProfile from "@/components/Framework/FrameworkFilterSidebar/FrameworkFilterFeature"
 import FrameworkFilterPersonas from "@/components/Framework/FrameworkFilterSidebar/FrameworkFilterProfile"
 
-import { trackCustomEvent } from "@/lib/utils/matomo"
+import { trackCustomEvent } from "@/lib/utils/analytics"
 
 import { FiltersType } from "@/pages/understand-yourself/better-life-framework"
 
