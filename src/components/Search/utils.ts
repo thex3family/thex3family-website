@@ -137,6 +137,7 @@ export const getSearchModalStyles = (): SystemStyleObject => ({
     '&[aria-selected="true"] a': {
       "--docsearch-hit-active-color": "colors.background.base",
       bg: "primary.highContrast",
+      _dark: { bg: "primary.hover" },
       boxShadow: `4px 4px 0 0 var(--x3-colors-primary-light)`,
       borderColor: "transparent",
     },
