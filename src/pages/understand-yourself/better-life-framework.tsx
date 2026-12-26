@@ -27,7 +27,7 @@ import { BasePageProps, ChildOnlyProp } from "@/lib/types"
 
 import FrameworkActionCard from "@/components/ActionCard/RichActionCard"
 import BannerNotification from "@/components/BannerNotification"
-import { Button, ButtonLink } from "@/components/Buttons"
+import { Button } from "@/components/Buttons"
 import FrameworkFilterSidebar from "@/components/Framework/FrameworkFilterSidebar"
 import FrameworkTable from "@/components/Framework/FrameworkTable"
 import { FilterBurgerIcon } from "@/components/icons/FilterBurgerIcon"
@@ -140,29 +140,7 @@ const BetterLifeFrameworkPage = () => {
       <BannerNotification shouldShow={true}>
         {t("common:better-life-framework-alert")}
       </BannerNotification>
-      <MainHero {...heroProps}>
-        <Flex
-          borderWidth="1px"
-          borderStyle="solid"
-          borderColor="border"
-          borderRadius="xl"
-          p={4}
-          flexDirection="column"
-          w="full"
-          justifyContent="space-between"
-          mt={2}
-          mb={{ base: 2, md: 6 }}
-          ms={0}
-          me={{ base: 0, md: 2 }}
-        >
-          <Text mb="10px" fontWeight="600">
-            {t("common:better-life-framework-CTA-title")}
-          </Text>
-          <ButtonLink href="/understand-yourself/quizzes">
-            {t("common:test-your-understanding-title")}
-          </ButtonLink>
-        </Flex>
-      </MainHero>
+      <MainHero {...heroProps} />
 
       {/* <Flex
         direction={{ base: "column-reverse", sm: "row" }}

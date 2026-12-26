@@ -48,7 +48,8 @@ const LanguagePicker = () => {
           bg="background.base"
           borderColor="body.light"
           boxShadow="lg"
-          zIndex="popover"
+          // The wrapper is what stacks against the page, not the panel itself
+          rootProps={{ zIndex: "popover" }}
         >
           <PopoverBody p={1}>
             <LanguageList source="desktop" onSelect={onClose} />
