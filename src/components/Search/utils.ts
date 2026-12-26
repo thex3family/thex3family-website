@@ -69,7 +69,7 @@ export const getSearchButtonStyles = (): ButtonProps => ({
 export const getSearchModalStyles = (): SystemStyleObject => ({
   "--docsearch-modal-background": "var(--x3-colors-background-base)",
   "--docsearch-searchbox-height": "fit-content",
-  "--docsearch-highlight-color": "var(--x3-colors-primary-hover)",
+  "--docsearch-highlight-color": "var(--x3-colors-primary-highContrast)",
   "--docsearch-modal-width": "650px",
   "--docsearch-hit-height": "fit-content",
 
@@ -136,10 +136,15 @@ export const getSearchModalStyles = (): SystemStyleObject => ({
     },
     '&[aria-selected="true"] a': {
       "--docsearch-hit-active-color": "colors.background.base",
-      bg: "primary.hover",
+      bg: "primary.highContrast",
       boxShadow: `4px 4px 0 0 var(--x3-colors-primary-light)`,
       borderColor: "transparent",
     },
+  },
+
+  // A page and the sections under it read as one group
+  ".DocSearch-Hit:has(+ .DocSearch-Hit--Child) a": {
+    borderColor: "transparent",
   },
 
   ".DocSearch-Hit-content-wrapper": {
@@ -147,6 +152,7 @@ export const getSearchModalStyles = (): SystemStyleObject => ({
   },
 
   ".DocSearch-Hit-title": {
+    fontSize: "md",
     fontWeight: "semibold",
     lineHeight: "short",
   },
@@ -154,10 +160,15 @@ export const getSearchModalStyles = (): SystemStyleObject => ({
   ".DocSearch-Hit-path": {
     display: "-webkit-box",
     WebkitBoxOrient: "vertical",
-    WebkitLineClamp: 2,
+    WebkitLineClamp: 3,
+    fontSize: "sm",
     lineHeight: "short",
     mt: 1,
     overflow: "hidden",
+  },
+
+  '.DocSearch-Hit[aria-selected="false"] .DocSearch-Hit-path': {
+    color: "body.medium",
   },
 
   ".DocSearch-Hit-icon": {

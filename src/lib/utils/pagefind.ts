@@ -84,8 +84,9 @@ const tidyExcerpt = (excerpt: string, heading: string): string => {
     .find((pattern) => pattern.test(text))
 
   const body = openingHeading ? text.replace(openingHeading, "") : text
+  const start = openingHeading ? "" : "…"
   const isEnd = /[.!?。！？](?:<\/mark>)?$/.test(body)
-  return `${openingHeading ? "" : "… "}${body}${isEnd ? "" : " …"}`
+  return start + (isEnd ? body : `${body.replace(/[\s,;:(–—-]+$/, "")}…`)
 }
 
 const toHits = (
