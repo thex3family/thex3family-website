@@ -1,0 +1,72 @@
+name: Build and deploy
+
+# Pull requests are only built. A push to `dev` also goes live, and so does the
+# daily run, which refreshes the community events on the home page.
+on:
+  pull_request:
+  push:
+    branches: [dev]
+  schedule:
+    - cron: "17 19 * * *" # 03:17 in Singapore
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Deploys go one at a time, so an older build can't land on top of a newer one
+concurrency:
+  group: ${{ github.event_name == 'pull_request' && format('build-{0}', github.ref) || 'deploy' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # "Last updated" dates come from the git history
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: yarn
+      - run: yarn install --frozen-lockfile --network-timeout 600000
+      - run: npx tsc --noEmit
+      - run: yarn build
+        env:
+          # Secrets are not available to pull requests
+          SKIP_COMMUNITY_EVENTS: "true"
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/dev'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    environment:
+      name: production
+      url: https://the.x3.family
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # "Last updated" dates come from the git history
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: yarn
+      - run: yarn install --frozen-lockfile --network-timeout 600000
+      - run: yarn build
+        env:
+          GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
+          GOOGLE_CALENDAR_ID: ${{ secrets.GOOGLE_CALENDAR_ID }}
+      - run: yarn deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      - name: Check the live site
+        run: |
+          for path in / /zh /ja /es /privacy-policy /pagefind/pagefind.js; do
+            curl --fail --silent --show-error --retry 5 --retry-all-errors --retry-delay 5 \
+              --output /dev/null --write-out "$path %{http_code}\n" "https://the.x3.family$path"
+          done
