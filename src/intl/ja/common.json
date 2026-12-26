@@ -1,8 +1,4 @@
 {
-  "ask-a-question": "質問する",
-  "search-placeholder": "検索",
-  "search-dialog-placeholder": "どうすればレベルアップできる？",
-  "search-welcome-message": "どんなことをお手伝いできますか？",
   "icon-image-title": "Co-x3 アイコン",
   "icon-image-alt": "円形のアイコンが半分に分かれていて、左半分は黒、右半分は青・赤・黄の3色のパーツで、中央に白い再生マークがあります。",
   "main-logo-black-image-title": "Co-x3 メインロゴ（黒）",
@@ -44,7 +40,6 @@
   "docsearch-to-select": "選択",
   "docsearch-to-navigate": "移動",
   "docsearch-to-close": "閉じる",
-  "docsearch-search-by": "検索提供：",
   "docsearch-start-recent-searches-title": "最近の検索",
   "docsearch-start-no-recent-searches": "最近の検索はありません",
   "docsearch-start-save-recent-search": "この検索を保存",

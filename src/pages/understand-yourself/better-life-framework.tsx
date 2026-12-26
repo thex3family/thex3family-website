@@ -37,7 +37,6 @@ import MainHero from "@/components/MainHero"
 import Modal from "@/components/Modal"
 import OldHeading from "@/components/OldHeading"
 import PageMetadata from "@/components/PageMetadata"
-import SearchBar from "@/components/SearchBar"
 import YouTube from "@/components/YouTube"
 
 import { existsNamespace } from "@/lib/utils/existsNamespace"
@@ -159,7 +158,9 @@ const BetterLifeFrameworkPage = () => {
           <Text mb="10px" fontWeight="600">
             {t("common:better-life-framework-CTA-title")}
           </Text>
-          <SearchBar t={t} variant="button" />
+          <ButtonLink href="/understand-yourself/quizzes">
+            {t("common:test-your-understanding-title")}
+          </ButtonLink>
         </Flex>
       </MainHero>
 

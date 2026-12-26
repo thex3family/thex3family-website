@@ -80,6 +80,7 @@ The site runs on Cloudflare Workers as plain files. Requests for files are free 
 
 - `yarn build` prerenders every page, then `src/scripts/buildStaticSite.mjs` lays the result out in `out/`: pages, the JSON that in-site navigation loads, and every image size `next/image` can ask for.
 - **Nothing runs on a server.** API routes, `getServerSideProps`, `revalidate`, `fallback` pages and middleware won't work, and the build fails if it finds one. Redirects and headers in `next.config.js` are ignored; use the files below. Data has to be ready at build time, like the job board's (`src/scripts/generateJobsData.mjs`).
+- **Search** is [Pagefind](https://pagefind.app). `yarn build` ends by indexing the text inside `MainArticle` on every page (except `aside`, `nav`, `thead` and anything marked `data-pagefind-ignore`), one index per language, and the search window (`src/components/Search/`) reads it in the visitor's browser. Search doesn't work in `yarn dev`, because there is no index.
 - `worker/index.mjs` is the only code that runs. It handles `/` and sends a first-time visitor to their browser's language.
 - Headers and redirects live in `public/_headers` and `public/_redirects`.
 

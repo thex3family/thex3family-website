@@ -17,12 +17,14 @@ const GitHubContributors: React.FC<IProps> = ({
   const state = useClientSideGitHubContributors(relativePath)
 
   return (
-    <FileContributors
-      error={"error" in state}
-      loading={state.loading as boolean}
-      contributors={"data" in state ? state.data : []}
-      lastEdit={lastUpdatedDate}
-    />
+    <div data-pagefind-ignore>
+      <FileContributors
+        error={"error" in state}
+        loading={state.loading as boolean}
+        contributors={"data" in state ? state.data : []}
+        lastEdit={lastUpdatedDate}
+      />
+    </div>
   )
 }
 

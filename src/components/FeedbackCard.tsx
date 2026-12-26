@@ -57,6 +57,7 @@ const FeedbackCard = ({ prompt, isArticle, ...props }: FeedbackCardProps) => {
 
   return (
     <Flex
+      data-pagefind-ignore
       border="1px"
       borderColor="border"
       bg="mainGradient"

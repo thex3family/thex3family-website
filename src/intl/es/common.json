@@ -1,8 +1,4 @@
 {
-  "ask-a-question": "Hacer una pregunta",
-  "search-placeholder": "Buscar",
-  "search-dialog-placeholder": "¿Cómo puedo subir de nivel?",
-  "search-welcome-message": "¿Cómo podemos ayudarte?",
   "icon-image-title": "Ícono de Co-x3",
   "icon-image-alt": "Un ícono circular dividido por la mitad: el lado izquierdo es negro y el derecho tiene 3 segmentos de colores (azul, rojo y amarillo), con un símbolo blanco de reproducción en el centro.",
   "main-logo-black-image-title": "Logotipo principal de Co-x3 (negro)",
@@ -44,7 +40,6 @@
   "docsearch-to-select": "Para seleccionar",
   "docsearch-to-navigate": "Para navegar",
   "docsearch-to-close": "Para cerrar",
-  "docsearch-search-by": "Búsqueda por",
   "docsearch-start-recent-searches-title": "Recientes",
   "docsearch-start-no-recent-searches": "No hay búsquedas recientes",
   "docsearch-start-save-recent-search": "Guardar esta búsqueda",
