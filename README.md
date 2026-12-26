@@ -71,7 +71,7 @@ git push
 
 ### 8. Release
 
-- A maintainer deploys `dev` to the.x3.family (see [Hosting](#hosting)). Merging does not deploy by itself.
+- Merging to `dev` puts the change live on the.x3.family in about 15 minutes (see [Hosting](#hosting))
 - You can [view the history of releases](https://github.com/thex3family/thex3family-website/releases), which include PR highlights
 
 ## Hosting
@@ -85,14 +85,13 @@ The site runs on Cloudflare Workers as plain files. Requests for files are free 
 - `worker/index.mjs` is the only code that runs. It handles `/` and sends a first-time visitor to their browser's language.
 - Headers and redirects live in `public/_headers` and `public/_redirects`.
 
-To deploy, use Node 20.12 or newer and sign in once with `npx wrangler login`. Check out an up-to-date `dev`, put the values from `.env.example` in `.env.production.local` (never commit it), then:
+### Deploying
 
-```sh
-yarn build
-yarn deploy
-```
+`.github/workflows/deploy.yml` builds every pull request, and deploys on each push to `dev` and once a day. The daily run refreshes the community events, which are fetched during the build. If a build fails, nothing is deployed and the live site stays as it was.
 
-Community events on the home page are fetched during the build, so they are as fresh as the last deploy. To undo a deploy, run `npx wrangler rollback`.
+It reads `GOOGLE_API_KEY`, `GOOGLE_CALENDAR_ID`, `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` from the `production` environment in the repository's settings, which only `dev` can use. GitHub pauses the daily run after 60 days without a commit; turn it back on in the Actions tab.
+
+To deploy by hand, sign in once with `npx wrangler login`, put the values from `.env.example` in `.env.production.local` (never commit it), then run `yarn build` and `yarn deploy` from an up-to-date `dev`. To undo a deploy, run `npx wrangler rollback`.
 
 ## Languages And Translations
 
