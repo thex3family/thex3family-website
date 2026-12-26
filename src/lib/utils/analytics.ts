@@ -32,12 +32,16 @@ export const isOptedOut = (): boolean => {
   }
 }
 
-const URL_PROPERTIES = [
-  "$current_url",
-  "$referrer",
-  "$session_entry_url",
-  "$session_entry_referrer",
-]
+// Page speed reports carry copies of the address inside nested objects
+const trimAddresses = (properties: Record<string, unknown>): void => {
+  for (const [key, value] of Object.entries(properties)) {
+    if (typeof value === "string" && /url|referrer$/i.test(key)) {
+      properties[key] = value.split(/[?#]/)[0]
+    } else if (value && typeof value === "object") {
+      trimAddresses(value as Record<string, unknown>)
+    }
+  }
+}
 
 const prepareEvent = (event: CaptureResult | null): CaptureResult | null => {
   if (!event) return null
@@ -48,11 +52,7 @@ const prepareEvent = (event: CaptureResult | null): CaptureResult | null => {
     : DEFAULT_LOCALE
   // Queries and hashes can hold personal details. Campaign tags (utm_*) are
   // still counted, because PostHog keeps them as properties of their own.
-  for (const key of URL_PROPERTIES) {
-    if (typeof properties[key] === "string") {
-      properties[key] = properties[key].split(/[?#]/)[0]
-    }
-  }
+  trimAddresses(properties)
   return event
 }
 
