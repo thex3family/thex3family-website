@@ -20,6 +20,7 @@ You can find more information about the individual cookies and similar technolog
 | Service | Name | Purpose |
 | ------- | ---- | ------- |
 | PostHog | ph\_\<project key\>\_posthog | Kept in your browser's local storage rather than as a cookie. Used to tell anonymous visitors apart. Enables us to identify which pages are popular, estimate our audience size and usage pattern, and better understand how the website is used. |
+| Klaviyo | \_\_kla_id | A cookie set by our newsletter provider. Used to recognise people who sign up for our emails or visit our websites from one. |
 
 You can block cookies by activating the setting on your browser that allows you to refuse the setting of all or some cookies. However, if you use your browser settings to block all cookies (including essential cookies), you may not be able to access all or parts of our sites.
 
