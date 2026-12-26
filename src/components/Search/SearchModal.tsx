@@ -36,11 +36,29 @@ const navigator: DocSearchModalProps["navigator"] = {
   navigate: ({ itemUrl }) => openPage(itemUrl),
 }
 
+// Folders whose title is stored under another name
+const SECTION_TITLES: Record<string, string> = { principles: "docs-title" }
+
 const SearchModal = ({ onClose }: { onClose: () => void }) => {
   const { locale } = useRouter()
-  const { t } = useTranslation("common")
+  const { t, i18n } = useTranslation("common")
   // DocSearch scrolls back here when it closes
   const [initialScrollY] = useState(() => window.scrollY)
+
+  // Names the part of the site a page sits in, from the closest parent folder
+  // that has a title: "/zh/unlock-your-potential/programs/x" -> "我们的项目"
+  const getSiteSection = useCallback(
+    (url: string) => {
+      const parents = url.split("/").filter((part) => part && part !== locale)
+      parents.pop()
+      const titleKey = parents
+        .reverse()
+        .map((part) => SECTION_TITLES[part] ?? `${part}-title`)
+        .find((key) => i18n.exists(`common:${key}`))
+      return t(titleKey ?? "site-title")
+    },
+    [i18n, locale, t]
+  )
 
   // DocSearch only knows how to ask Algolia, so its client is swapped for one
   // that searches our own index. "RetryError" is what makes it show its error
@@ -54,7 +72,7 @@ const SearchModal = ({ onClose }: { onClose: () => void }) => {
         requests: { query: string }[]
       }) => {
         try {
-          const hits = await searchPages(query, locale!)
+          const hits = await searchPages(query, locale!, getSiteSection)
           return { results: [{ hits, nbHits: hits.length, query }] }
         } catch (error) {
           console.error("Search failed:", error)
@@ -64,7 +82,7 @@ const SearchModal = ({ onClose }: { onClose: () => void }) => {
         }
       },
     }),
-    [locale]
+    [getSiteSection, locale]
   )
 
   return (
@@ -79,6 +97,8 @@ const SearchModal = ({ onClose }: { onClose: () => void }) => {
       onClose={onClose}
       transformSearchClient={transformSearchClient}
       navigator={navigator}
+      // searchPages already limits the results
+      maxResultsPerGroup={Infinity}
       hitComponent={Hit}
       placeholder={t("search-thex3family")}
       translations={{

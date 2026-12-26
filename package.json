@@ -7,7 +7,7 @@
     "dev": "next dev",
     "prebuild": "node src/scripts/generateJobsData.mjs",
     "build": "next build",
-    "postbuild": "next-sitemap && node src/scripts/buildStaticSite.mjs && pagefind --site out --exclude-selectors \"aside, nav\"",
+    "postbuild": "next-sitemap && node src/scripts/buildStaticSite.mjs && pagefind --site out --exclude-selectors \"aside, nav, thead\"",
     "preview:cloudflare": "npx wrangler@4.177.0 dev",
     "deploy": "npx wrangler@4.177.0 deploy",
     "start": "next start",

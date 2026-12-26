@@ -146,6 +146,20 @@ export const getSearchModalStyles = (): SystemStyleObject => ({
     whiteSpace: "normal",
   },
 
+  ".DocSearch-Hit-title": {
+    fontWeight: "semibold",
+    lineHeight: "short",
+  },
+
+  ".DocSearch-Hit-path": {
+    display: "-webkit-box",
+    WebkitBoxOrient: "vertical",
+    WebkitLineClamp: 2,
+    lineHeight: "short",
+    mt: 1,
+    overflow: "hidden",
+  },
+
   ".DocSearch-Hit-icon": {
     color: "body.base",
   },

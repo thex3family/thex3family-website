@@ -114,7 +114,10 @@ export const BaseLink = forwardRef(function Link(
         href={href}
       >
         {children}
-        <VisuallyHidden>(opens in a new tab)</VisuallyHidden>
+        <VisuallyHidden>
+          {" "}
+          <span data-pagefind-ignore>(opens in a new tab)</span>
+        </VisuallyHidden>
         {!hideArrow && (
           <Icon
             as={RxExternalLink}

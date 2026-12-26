@@ -11,6 +11,7 @@ import { usePageLocales } from "@/hooks/usePageLocales"
 type NameMeta = {
   name: string
   content: string
+  "data-pagefind-meta"?: string
 }
 
 type PropMeta = {
@@ -64,7 +65,12 @@ const PageMetadata: React.FC<IProps> = ({
 
   const ogImageUrl = new URL(ogImage, SITE_URL).href
   const metadata: Meta[] = [
-    { name: `description`, content: desc },
+    {
+      name: `description`,
+      content: desc,
+      // Search shows this under the page's title
+      "data-pagefind-meta": "description[content]",
+    },
     { name: `image`, content: ogImageUrl },
     { property: `og:title`, content: fullTitle },
     { property: `og:description`, content: desc },

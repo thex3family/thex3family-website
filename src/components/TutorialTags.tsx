@@ -1,4 +1,4 @@
-import React from "react"
+import React, { Fragment } from "react"
 import { Badge } from "@chakra-ui/react"
 
 // Represent string as 32-bit integer
@@ -13,11 +13,7 @@ const hashCode = (string) => {
 }
 
 // Theme variables from Theme.js
-const colors = [
-  "tag1",
-  "tag2",
-  "tag3",
-] as const
+const colors = ["tag1", "tag2", "tag3"] as const
 
 export interface IProps {
   tags: Array<string>
@@ -30,9 +26,12 @@ const TutorialTags: React.FC<IProps> = ({ tags }) => {
         const tagColorIdx = hashCode(tag) % colors.length
         const tagColor = colors[tagColorIdx]
         return (
-          <Badge key={idx} me={2} mb={2} background={tagColor}>
-            {tag}
-          </Badge>
+          // The space keeps neighbouring tags apart in search results
+          <Fragment key={idx}>
+            <Badge me={2} mb={2} background={tagColor}>
+              {tag}
+            </Badge>{" "}
+          </Fragment>
         )
       })}
     </>
