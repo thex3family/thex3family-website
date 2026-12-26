@@ -18,7 +18,7 @@ import {
 
 import { CompletedQuizzes, QuizShareStats } from "@/lib/types"
 
-import { trackCustomEvent } from "@/lib/utils/matomo"
+import { trackCustomEvent } from "@/lib/utils/analytics"
 
 import { live_your_best_life_quizzes,understand_yourself_quizzes } from "../../data/quizzes"
 import { Button } from "../Buttons"
@@ -189,7 +189,7 @@ const QuizzesStats = ({
                 <Text as="span" color="body.medium">
                   <Translation id={labelId} options={{ ns: "quizzes" }} />
                 </Text>
-                {/* Data from Matomo, manually updated */}
+                {/* Data from our old Matomo analytics, manually updated */}
                 <Text as="span">{value}</Text>
               </Stack>
             ))}

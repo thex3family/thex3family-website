@@ -6,7 +6,7 @@ import { Center, Icon } from "@chakra-ui/react"
 import { Button } from "@/components/Buttons"
 import Translation from "@/components/Translation"
 
-import { trackCustomEvent } from "@/lib/utils/matomo"
+import { trackCustomEvent } from "@/lib/utils/analytics"
 
 import { useQuizWidgetContext } from "./context"
 

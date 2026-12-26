@@ -20,9 +20,9 @@ import OldHeading from "@/components/OldHeading"
 import Text from "@/components/OldText"
 import Translation from "@/components/Translation"
 
-import { trackCustomEvent } from "@/lib/utils/matomo"
+import { trackCustomEvent } from "@/lib/utils/analytics"
 
-const matomoEvent = (buttonType: string) => {
+const trackClick = (buttonType: string) => {
   trackCustomEvent({
     eventCategory: "CommunityEventsWidget",
     eventAction: "clicked",
@@ -67,7 +67,7 @@ const Event = ({ event, language, type }: EventProps) => {
         </Text>
       </GridItem>
       <GridItem>
-        <InlineLink to={calendarLink} onClick={() => matomoEvent(type)}>
+        <InlineLink to={calendarLink} onClick={() => trackClick(type)}>
           {title}
         </InlineLink>
       </GridItem>
@@ -149,7 +149,7 @@ const CommunityEvents = ({ events }: CommunityEventsProps) => {
               <ButtonLink
                 to="https://our.x3.family"
                 gap={2}
-                onClick={() => matomoEvent("community")}
+                onClick={() => trackClick("community")}
               >
                 <Icon as={FaRegCalendar} fontSize={25} />
                 Join The Community
@@ -157,7 +157,7 @@ const CommunityEvents = ({ events }: CommunityEventsProps) => {
               {reversedUpcomingEventData[0] && (
                 <InlineLink
                   to={reversedUpcomingEventData[0].calendarLink}
-                  onClick={() => matomoEvent("Add to calendar")}
+                  onClick={() => trackClick("Add to calendar")}
                   fontWeight={700}
                 >
                   {t("common:community-events-add-to-calendar")}

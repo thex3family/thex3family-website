@@ -7,7 +7,7 @@ import { useDocSearchKeyboardEvents } from "@docsearch/react"
 
 import { IconButton } from "@/components/Buttons"
 
-import { trackCustomEvent } from "@/lib/utils/matomo"
+import { trackEvent } from "@/lib/utils/analytics"
 
 import SearchButton from "./SearchButton"
 
@@ -20,16 +20,17 @@ const Search = () => {
   const searchButtonRef = useRef<HTMLButtonElement>(null)
   const { t } = useTranslation("common")
 
-  useDocSearchKeyboardEvents({ isOpen, onOpen, onClose, searchButtonRef })
-
   const openSearch = () => {
     onOpen()
-    trackCustomEvent({
-      eventCategory: "nav bar",
-      eventAction: "click",
-      eventName: "search open",
-    })
+    trackEvent("search opened")
   }
+
+  useDocSearchKeyboardEvents({
+    isOpen,
+    onOpen: openSearch,
+    onClose,
+    searchButtonRef,
+  })
 
   return (
     <>

@@ -184,7 +184,7 @@ export const MainLayout: React.FC<IProps> = ({
         {
           text: t("make-positive-impact-secondary-title"),
           to: "/make-positive-impact",
-          matomo: {
+          trackingEvent: {
             eventCategory: "make positive impact menu",
             eventAction: "click",
             eventName: "make-positive-impact",
@@ -193,7 +193,7 @@ export const MainLayout: React.FC<IProps> = ({
         {
           text: t("contribute-title"),
           to: "/make-positive-impact/contribute/",
-          matomo: {
+          trackingEvent: {
             eventCategory: "make positive impact menu",
             eventAction: "click",
             eventName: "contribute",
@@ -202,7 +202,7 @@ export const MainLayout: React.FC<IProps> = ({
         {
           text: t("collaborate-title"),
           to: "/make-positive-impact/collaborate/",
-          matomo: {
+          trackingEvent: {
             eventCategory: "make positive impact menu",
             eventAction: "click",
             eventName: "collaborate",
@@ -211,7 +211,7 @@ export const MainLayout: React.FC<IProps> = ({
         {
           text: t("co-create-title"),
           to: "/make-positive-impact/co-create/",
-          matomo: {
+          trackingEvent: {
             eventCategory: "make positive impact menu",
             eventAction: "click",
             eventName: "co-create",

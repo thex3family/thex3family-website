@@ -2,20 +2,20 @@ import type { ReactNode } from "react"
 
 import { Button, type ButtonProps } from "@/components/Buttons"
 
-import { type MatomoEventOptions, trackCustomEvent } from "@/lib/utils/matomo"
+import { type AnalyticsEvent, trackCustomEvent } from "@/lib/utils/analytics"
 
 export type CallToActionProps = Omit<ButtonProps, "children" | "content"> & {
   content: ReactNode
-  matomo: MatomoEventOptions
+  trackingEvent: AnalyticsEvent
 }
 
 export function CallToAction({
   content,
-  matomo,
+  trackingEvent,
   key: index,
   ...props
 }: CallToActionProps) {
-  const handleClick = () => trackCustomEvent(matomo)
+  const handleClick = () => trackCustomEvent(trackingEvent)
 
   const buttonProps: ButtonProps = {
     variant: index === 0 ? "solid" : "outline",

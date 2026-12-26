@@ -3,33 +3,23 @@ import { Checkbox, Flex } from "@chakra-ui/react"
 
 import Text from "@/components/OldText"
 
-import { MATOMO_LS_KEY } from "@/lib/utils/matomo"
+import { isOptedOut as readOptedOut, setOptedOut } from "@/lib/utils/analytics"
 
-const MatomoOptOut = () => {
+const AnalyticsOptOut = () => {
   const [loading, setLoading] = useState<boolean>(true)
   const [isOptedOut, setIsOptedOut] = useState<boolean>(false)
 
   useEffect(() => {
-    // Load user choice for Matomo tracking from localStorage
-    const savedOptOut = JSON.parse(localStorage.getItem(MATOMO_LS_KEY)!)
-    // If saved opt-out selection is `true` then set this as local checkbox state
-    // Else, instantiate localStorage value to `false`
-    if (savedOptOut) {
-      setIsOptedOut(true)
-    } else {
-      localStorage.setItem(MATOMO_LS_KEY, "false")
-    }
+    setIsOptedOut(readOptedOut())
     setLoading(false)
   }, [])
 
   const handleCheckbox = ({
     target: { checked },
   }: React.ChangeEvent<HTMLInputElement>): void => {
-    // Set local opt-out state based on check mark
-    // Note: `checked` in the UI refers to being opted-in
+    // The box is ticked while the visitor is opted in
     setIsOptedOut(!checked)
-    // Save selection to localStorage
-    localStorage.setItem(MATOMO_LS_KEY, String(!checked))
+    setOptedOut(!checked)
   }
   return (
     <Flex
@@ -45,16 +35,16 @@ const MatomoOptOut = () => {
       justify="space-between"
     >
       <Text color="fail">
-        You can opt out of being tracked by Matomo Analytics and prevent the
-        website from analysing the actions you take using the website. This will
-        prevent us from learning from your actions and creating a better website
-        experience for you and other users.
+        You can opt out of our website analytics and prevent the website from
+        analysing the actions you take using the website. This will prevent us
+        from learning from your actions and creating a better website experience
+        for you and other users.
       </Text>
       {loading ? (
         "Loading preferences..."
       ) : (
         <Checkbox
-          id="matomo"
+          id="analytics"
           isChecked={!isOptedOut}
           onChange={handleCheckbox}
           me={2}
@@ -68,4 +58,4 @@ const MatomoOptOut = () => {
   )
 }
 
-export default MatomoOptOut
+export default AnalyticsOptOut

@@ -11,7 +11,7 @@ import {
 } from "@chakra-ui/react"
 
 // Utils
-import { trackCustomEvent } from "@/lib/utils/matomo"
+import { trackCustomEvent } from "@/lib/utils/analytics"
 
 // Components
 import { BaseLink } from "./Link"
@@ -19,7 +19,7 @@ import { BaseLink } from "./Link"
 export interface ListItem {
   text: string
   to?: string
-  matomo?: {
+  trackingEvent?: {
     eventCategory: string
     eventAction: string
     eventName: string
@@ -44,10 +44,10 @@ const ButtonDropdown: React.FC<IProps> = ({ list, ...rest }) => {
     item: ListItem,
     idx: number
   ) => {
-    const { matomo, callback } = item
+    const { trackingEvent, callback } = item
 
-    if (matomo) {
-      trackCustomEvent(matomo)
+    if (trackingEvent) {
+      trackCustomEvent(trackingEvent)
     }
 
     if (callback) {

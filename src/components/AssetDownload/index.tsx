@@ -10,7 +10,7 @@ import { ButtonLink } from "@/components/Buttons"
 import type { ImageProps } from "@/components/Image"
 import OldHeading from "@/components/OldHeading"
 
-import { trackCustomEvent } from "@/lib/utils/matomo"
+import { trackCustomEvent } from "@/lib/utils/analytics"
 
 type AssetDownloadProps = {
   title: string
@@ -31,7 +31,7 @@ const AssetDownload = ({
   ...props
 }: AssetDownloadProps) => {
   const { t } = useTranslation(["page-visual-identity"])
-  const matomoHandler = () => {
+  const trackDownload = () => {
     trackCustomEvent({
       eventCategory: "asset download button",
       eventAction: "click",
@@ -58,12 +58,12 @@ const AssetDownload = ({
         )}
       </Box>
       <Flex gap={5} mt={4}>
-        <ButtonLink href={imgSrc} onClick={matomoHandler} target="_blank">
+        <ButtonLink href={imgSrc} onClick={trackDownload} target="_blank">
           {t("page-visual-identity:page-visual-identity-downwload-button")} (
           {extname(imgSrc).slice(1).toUpperCase()})
         </ButtonLink>
         {svgUrl && (
-          <ButtonLink href={svgUrl} onClick={matomoHandler} target="_blank">
+          <ButtonLink href={svgUrl} onClick={trackDownload} target="_blank">
             {t("page-visual-identity:page-visual-identity-downwload-button")} (SVG)
           </ButtonLink>
         )}

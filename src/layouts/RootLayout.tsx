@@ -1,7 +1,6 @@
 import { useRouter } from "next/router"
 import Script from "next/script"
 import { Container } from "@chakra-ui/react"
-import { GoogleTagManager } from "@next/third-parties/google"
 
 import type { Root } from "@/lib/types"
 
@@ -53,7 +52,6 @@ export const RootLayout = ({
       value={{ availableLocales, contentNotTranslated }}
     >
       <Container mx="auto" maxW={oldTheme.variables.maxPageWidth}>
-        {isProduction && <GoogleTagManager gtmId="GTM-PRVPZSB8" />}
         {isProduction && (
           <Script
             strategy="afterInteractive"

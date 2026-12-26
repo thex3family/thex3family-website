@@ -19,8 +19,6 @@ import InlineLink, { BaseLink } from "@/components/Link"
 import Text from "@/components/OldText"
 import Translation from "@/components/Translation"
 
-import { trackCustomEvent } from "@/lib/utils/matomo"
-
 import { useRtlFlip } from "@/hooks/useRtlFlip"
 
 export interface Jobs {
@@ -84,11 +82,6 @@ const JobBoard: React.FC<IProps> = ({ locale }) => {
 
   const handleSearch = (event: React.ChangeEvent<HTMLInputElement>): void => {
     setSearchField(event.target.value)
-    trackCustomEvent({
-      eventCategory: "events search",
-      eventAction: "click",
-      eventName: event.target.value,
-    })
   }
 
   const primaryBaseColor = useToken("colors", "primary.base")

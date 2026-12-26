@@ -3,7 +3,6 @@ import { Box, Heading, Stack, Text, VStack } from "@chakra-ui/react"
 
 import type { CommonHeroProps } from "@/lib/types"
 
-import { ButtonLink } from "@/components/Buttons"
 import { Image } from "@/components/Image"
 import Morpher from "@/components/Morpher"
 
@@ -40,9 +39,6 @@ const HomeHero = ({ heroImg }: HomeHeroProps) => {
               {t("page-index:page-index-title")}
             </Heading>
             <Text size="xl">{t("common:site-description")}</Text>
-            <ButtonLink href="/live-your-best-life/about-us">
-              {t("common:get-started")}
-            </ButtonLink>
           </VStack>
         </Stack>
       </VStack>

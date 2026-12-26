@@ -1,11 +1,11 @@
 import Button, { type ButtonProps } from "@/components/Buttons/Button"
 import { BaseLink, type LinkProps } from "@/components/Link"
 
-import { type MatomoEventOptions, trackCustomEvent } from "@/lib/utils/matomo"
+import { type AnalyticsEvent, trackCustomEvent } from "@/lib/utils/analytics"
 
 export type ButtonLinkProps = LinkProps &
   Omit<ButtonProps, "toId" | "onClick"> & {
-    customEventOptions?: MatomoEventOptions
+    customEventOptions?: AnalyticsEvent
   }
 
 const ButtonLink = ({ customEventOptions, ...props }: ButtonLinkProps) => {

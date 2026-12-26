@@ -19,8 +19,6 @@ import InlineLink, { BaseLink } from "@/components/Link"
 import Text from "@/components/OldText"
 import Translation from "@/components/Translation"
 
-import { trackCustomEvent } from "@/lib/utils/matomo"
-
 import meetups from "@/data/community-meetups.json"
 
 import { useRtlFlip } from "@/hooks/useRtlFlip"
@@ -64,11 +62,6 @@ const MeetupList: React.FC<IProps> = () => {
 
   const handleSearch = (event: React.ChangeEvent<HTMLInputElement>): void => {
     setSearchField(event.target.value)
-    trackCustomEvent({
-      eventCategory: "events search",
-      eventAction: "click",
-      eventName: event.target.value,
-    })
   }
 
   const primaryBaseColor = useToken("colors", "primary.base")

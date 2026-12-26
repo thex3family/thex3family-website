@@ -12,7 +12,7 @@ import {
 
 import Text from "@/components/OldText"
 
-import { trackCustomEvent } from "@/lib/utils/matomo"
+import { trackCustomEvent } from "@/lib/utils/analytics"
 
 export type ExpandableCardProps = {
   children?: ReactNode
@@ -35,7 +35,7 @@ const ExpandableCard = ({
 }: ExpandableCardProps) => {
   const [isVisible, setIsVisible] = useState(false)
   const { t } = useTranslation("common")
-  const matomo = {
+  const trackingEvent = {
     eventAction,
     eventCategory: `ExpandableCard${eventCategory}`,
     eventName,
@@ -48,7 +48,7 @@ const ExpandableCard = ({
         "ExternalLink"
       )
     ) {
-      !isVisible && trackCustomEvent(matomo)
+      !isVisible && trackCustomEvent(trackingEvent)
       setIsVisible(!isVisible)
     }
   }

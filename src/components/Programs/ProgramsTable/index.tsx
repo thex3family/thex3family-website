@@ -36,7 +36,7 @@ import { useProgramsTable } from "@/components/Programs/ProgramsTable/useProgram
 import { getSkillTranslationId } from "@/components/TutorialMetadata"
 import TutorialTags from "@/components/TutorialTags"
 
-import { trackCustomEvent } from "@/lib/utils/matomo"
+import { trackCustomEvent } from "@/lib/utils/analytics"
 import { getLocaleTimestamp, INVALID_DATETIME } from "@/lib/utils/time"
 import { getSortedTutorialTagsForLang, ITutorial } from "@/lib/utils/tutorial"
 

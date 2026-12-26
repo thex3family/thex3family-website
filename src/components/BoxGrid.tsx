@@ -1,7 +1,7 @@
 import React, { useState } from "react"
 import { Box, Flex, GridItem, SimpleGrid } from "@chakra-ui/react"
 
-import { MatomoEventOptions, trackCustomEvent } from "@/lib/utils/matomo"
+import { AnalyticsEvent, trackCustomEvent } from "@/lib/utils/analytics"
 
 import Emoji from "./Emoji"
 import OldHeading from "./OldHeading"
@@ -11,7 +11,7 @@ export interface IBoxItem {
   emoji: string
   title: string
   description: string
-  matomo: MatomoEventOptions
+  trackingEvent: AnalyticsEvent
 }
 
 export interface IProps {
@@ -82,9 +82,9 @@ const BoxGrid: React.FC<IProps> = ({ items }) => {
             onClick={() => {
               setOpenIndex(idx)
               trackCustomEvent({
-                eventCategory: item.matomo.eventCategory,
-                eventAction: item.matomo.eventAction,
-                eventName: item.matomo.eventName,
+                eventCategory: item.trackingEvent.eventCategory,
+                eventAction: item.trackingEvent.eventAction,
+                eventName: item.trackingEvent.eventName,
               })
             }}
             key={idx}

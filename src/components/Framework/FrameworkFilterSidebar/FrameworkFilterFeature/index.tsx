@@ -22,7 +22,7 @@ import {
 
 import Translation from "@/components/Translation"
 
-import { trackCustomEvent } from "@/lib/utils/matomo"
+import { trackCustomEvent } from "@/lib/utils/analytics"
 
 import { useFrameworkFilterFeature } from "./useFrameworkFilterFeature"
 

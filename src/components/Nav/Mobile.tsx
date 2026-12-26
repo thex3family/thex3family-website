@@ -32,7 +32,7 @@ import {
   useDisclosure,
 } from "@chakra-ui/react"
 
-import { trackCustomEvent } from "@/lib/utils/matomo"
+import { trackCustomEvent } from "@/lib/utils/analytics"
 import { isHrefActive, localizePath } from "@/lib/utils/url"
 
 import LanguageList from "../LanguagePicker/LanguageList"
