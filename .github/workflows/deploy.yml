@@ -33,8 +33,7 @@ jobs:
           node-version-file: .nvmrc
           cache: yarn
       - run: yarn install --frozen-lockfile --network-timeout 600000
-      - run: npx tsc --noEmit
-      - run: yarn build
+      - run: yarn build # also checks types and lint
         env:
           # Secrets are not available to pull requests
           SKIP_COMMUNITY_EVENTS: "true"
