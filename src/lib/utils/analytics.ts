@@ -1,4 +1,6 @@
-import type { PostHog } from "posthog-js"
+import type { CaptureResult, PostHog } from "posthog-js"
+
+import { DEFAULT_LOCALE, LOCALES_CODES } from "@/lib/constants"
 
 // A PostHog project key is public: it can only send events, not read them
 const POSTHOG_KEY = "phc_teWMYSPT2o2PwguDWM84zV9Ckxc9uNdnvye5y88W5QSG"
@@ -20,8 +22,39 @@ export interface AnalyticsEvent {
 
 let client: Promise<PostHog | null> | undefined
 
-export const isOptedOut = (): boolean =>
-  localStorage.getItem(OPT_OUT_KEY) === "true"
+// Storage throws in browsers that block site data. Someone who blocks it has
+// nowhere to keep a choice, so they are not tracked.
+export const isOptedOut = (): boolean => {
+  try {
+    return localStorage.getItem(OPT_OUT_KEY) === "true"
+  } catch {
+    return true
+  }
+}
+
+const URL_PROPERTIES = [
+  "$current_url",
+  "$referrer",
+  "$session_entry_url",
+  "$session_entry_referrer",
+]
+
+const prepareEvent = (event: CaptureResult | null): CaptureResult | null => {
+  if (!event) return null
+  const { properties } = event
+  const firstFolder = window.location.pathname.split("/")[1]
+  properties.site_language = LOCALES_CODES.some((code) => code === firstFolder)
+    ? firstFolder
+    : DEFAULT_LOCALE
+  // Queries and hashes can hold personal details. Campaign tags (utm_*) are
+  // still counted, because PostHog keeps them as properties of their own.
+  for (const key of URL_PROPERTIES) {
+    if (typeof properties[key] === "string") {
+      properties[key] = properties[key].split(/[?#]/)[0]
+    }
+  }
+  return event
+}
 
 /** Starts analytics once per visit, unless the visitor opted out. */
 export const startAnalytics = (): void => {
@@ -40,17 +73,24 @@ export const startAnalytics = (): void => {
         person_profiles: "identified_only",
         persistence: "localStorage",
         // Pages here cover personal topics: count what the site reports on
-        // purpose, and never record screens or every click
+        // purpose, and nothing else. All set here so that a switch in PostHog's
+        // own settings can't turn recording on.
         autocapture: false,
+        capture_dead_clicks: false,
+        capture_exceptions: false,
+        capture_heatmaps: false,
+        capture_performance: { web_vitals: true, network_timing: false },
+        disable_conversations: true,
+        disable_product_tours: true,
         disable_session_recording: true,
         disable_surveys: true,
-        before_send: (event) => {
-          if (event) {
-            event.properties.site_language = document.documentElement.lang
-          }
-          return event
-        },
+        before_send: prepareEvent,
       })
+      // PostHog remembers an opt-out by itself, so undo it for someone who
+      // opted back in on a later visit
+      if (posthog.has_opted_out_capturing()) {
+        posthog.opt_in_capturing({ captureEventName: false })
+      }
       return posthog
     })
     .catch((error) => {
@@ -60,7 +100,11 @@ export const startAnalytics = (): void => {
 }
 
 export const setOptedOut = (optedOut: boolean): void => {
-  localStorage.setItem(OPT_OUT_KEY, String(optedOut))
+  try {
+    localStorage.setItem(OPT_OUT_KEY, String(optedOut))
+  } catch {
+    return
+  }
   if (client) {
     client.then((posthog) =>
       optedOut

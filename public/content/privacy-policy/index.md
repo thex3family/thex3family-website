@@ -54,6 +54,7 @@ We have set PostHog to discard your IP address, so it is not stored with the dat
 In addition to the data listed in section 3.1, we may receive the following information because of PostHog:
 
 - Usage data;
+- Approximate location, such as your country or city;
 - Navigation path;
 - Length of stay on the Website;
 - Returning or new user; and/or
