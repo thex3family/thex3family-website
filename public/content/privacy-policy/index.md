@@ -45,24 +45,9 @@ You may, at any time, prevent the setting of cookies through our Websites by mea
 
 For detailed information on the cookies we use and the purposes for which we use them, see our [Cookie Policy](/cookie-policy).
 
-### PostHog Analytics
+### Website Analytics
 
-The Websites may use PostHog, an open source web analytics platform provided by PostHog, Inc. ("PostHog"). Where this is true, information about your use of the Websites may be stored on PostHog's servers in the United States. PostHog keeps an anonymous identifier in your browser's local storage and does not set a cookie. We do not use it to record your screen. For more information, see PostHog's privacy policy: https://posthog.com/privacy.
-
-We have set PostHog to discard your IP address, so it is not stored with the data.
-
-In addition to the data listed in section 3.1, we may receive the following information because of PostHog:
-
-- Usage data;
-- Approximate location, such as your country or city;
-- Navigation path;
-- Length of stay on the Website;
-- Returning or new user; and/or
-- End device.
-
-We may use this technical data to analyze your use of the Websites by compiling reports on Website activity for the understanding and/or optimizing of our Websites and/or for internal statistical purposes. We do not use the information and personal data collected by PostHog to identify individuals unless we become aware of specific indications of illegal use.
-
-Any processing of this technical personal data helps us to identify what is working and what is not on our Websites and how we may improve our Websites. Without any data thus received, we may not be able to provide you the service we are currently offering to you. Your data will be used only to improve the user experience on our Websites and help you find the information you are looking for. This is our legitimate interest in the processing of data in the sense of Art. 6 Par. 1 lit. f GDPR.
+We collect anonymous usage analytics: pages visited, how you found us, approximate location, and device and browser type. We do not use cookies for this, record your screen or build a personal profile. A random identifier is kept in your browser so we can tell whether visitors come back. Processing is performed by PostHog Inc. (hosted in the United States) acting as our data processor.
 
 <AnalyticsOptOut />
 

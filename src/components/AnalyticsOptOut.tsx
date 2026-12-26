@@ -35,7 +35,7 @@ const AnalyticsOptOut = () => {
       justify="space-between"
     >
       <Text color="fail">
-        You can opt out of being tracked by PostHog and prevent the website from
+        You can opt out of our website analytics and prevent the website from
         analysing the actions you take using the website. This will prevent us
         from learning from your actions and creating a better website experience
         for you and other users.
